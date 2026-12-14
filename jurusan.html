@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendataan Jurusan Kelas 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span>BK SMAN 1 Soreang</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="alumni.html" class="nav-link">Track Alumni</a>
+      <a href="jurusan.html" class="nav-link active">Pendataan Kelas 12</a>
+      <a href="admin.html" class="nav-link admin-link">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-slot logo-left">
+        <img src="https://i.ibb.co.com/WWqZtNfz/logo-soreang-png-2.png" alt="Logo Bimbingan Konseling"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',innerText:'LOGO\nBK'}))">
+      </div>
+      <div class="hero-text">
+        <span class="eyebrow">Bimbingan &amp; Konseling · SMA Negeri 1 Soreang</span>
+        <h1>Pendataan Jurusan Kelas 12</h1>
+        <div class="gold-rule">
+          <svg viewBox="0 0 120 10" width="120" height="10">
+            <path d="M2 5 L118 5" stroke="#E4CE9C" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <p class="subtitle">Ceritakan rencanamu setelah lulus nanti, agar BK bisa membantu mempersiapkannya.</p>
+      </div>
+      <div class="logo-slot logo-right">
+        <img src="https://i.ibb.co.com/WWqZtNfz/logo-soreang-png-2.png" alt="Logo SMAN 1 Soreang"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',innerText:'SMAN 1\nSOREANG'}))">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <form class="card" id="jurusanForm" novalidate>
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="panel-head">
+        <span class="kicker">Formulir Kelas 12</span>
+        <h2>Data Diri &amp; Rencana Setelah Lulus</h2>
+      </div>
+
+      <div class="banner" id="formBanner"></div>
+
+      <div class="field-grid">
+        <div class="field full">
+          <label for="namaLengkap">Nama Lengkap Sesuai Absen <span class="req">*</span></label>
+          <input type="text" id="namaLengkap" name="namaLengkap" placeholder="Contoh: Siti Nur Aisyah">
+          <span class="error-msg">Nama lengkap wajib diisi.</span>
+        </div>
+        <div class="field">
+          <label for="kelas">Kelas <span class="req">*</span></label>
+          <select id="kelas" name="kelas">
+            <option value="" disabled selected>Pilih kelas</option>
+            <option value="12.1">12.1</option>
+            <option value="12.2">12.2</option>
+            <option value="12.3">12.3</option>
+            <option value="12.4">12.4</option>
+            <option value="12.5">12.5</option>
+            <option value="12.6">12.6</option>
+            <option value="12.7">12.7</option>
+            <option value="12.8">12.8</option>
+            <option value="12.9">12.9</option>
+            <option value="12.10">12.10</option>
+            <option value="12.11">12.11</option>
+            <option value="12.12">12.12</option>
+          </select>
+          <span class="error-msg">Kelas wajib dipilih.</span>
+        </div>
+        <div class="field">
+          <label for="ranking">Ranking Kelas Terakhir <span class="req">*</span></label>
+          <input type="number" id="ranking" name="ranking" min="1" placeholder="Contoh: 5">
+          <span class="hint">Diisi sesuai ranking pada rapor terakhir</span>
+          <span class="error-msg">Ranking wajib diisi.</span>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Ekspektasi Setelah Lulus <span class="req">*</span></label>
+        <div class="choice-grid" id="ekspektasiGrid">
+          <label class="choice-card"><input type="radio" name="ekspektasiChoice" value="Bekerja"><span class="icon">💼</span>Bekerja</label>
+          <label class="choice-card"><input type="radio" name="ekspektasiChoice" value="Kuliah"><span class="icon">🎓</span>Kuliah</label>
+          <label class="choice-card"><input type="radio" name="ekspektasiChoice" value="Kedinasan"><span class="icon">🎖️</span>Kedinasan</label>
+        </div>
+        <span class="error-msg" id="ekspektasiError" style="display:none;">Pilih salah satu ekspektasi setelah lulus.</span>
+      </div>
+
+      <div class="field full conditional-block field-single" id="bekerjaWrap">
+        <label for="keteranganPekerjaan">Keterangan Bekerja <span class="req">*</span></label>
+        <textarea id="keteranganPekerjaan" name="keteranganPekerjaan" placeholder="Sebutkan rencana pekerjaan apa dan di mana, contoh: Staf Admin di Toko Bangunan Makmur, Soreang" style="min-height:90px;"></textarea>
+        <span class="error-msg">Keterangan bekerja wajib diisi.</span>
+      </div>
+
+      <div class="subgroup conditional-block" id="kuliahWrap">
+        <span class="subgroup-title">Pilihan 1</span>
+        <div class="field-grid">
+          <div class="field">
+            <label for="jurusan1">Jurusan Pilihan 1 <span class="req">*</span></label>
+            <input type="text" id="jurusan1" name="jurusan1" placeholder="Contoh: Teknik Informatika">
+            <span class="error-msg">Jurusan pilihan 1 wajib diisi.</span>
+          </div>
+          <div class="field">
+            <label for="universitas1">Universitas Pilihan 1 <span class="req">*</span></label>
+            <input type="text" id="universitas1" name="universitas1" placeholder="Contoh: Universitas Padjadjaran">
+            <span class="error-msg">Universitas pilihan 1 wajib diisi.</span>
+          </div>
+        </div>
+        <span class="subgroup-title">Pilihan 2</span>
+        <div class="field-grid">
+          <div class="field">
+            <label for="jurusan2">Jurusan Pilihan 2 <span class="req">*</span></label>
+            <input type="text" id="jurusan2" name="jurusan2" placeholder="Contoh: Sistem Informasi">
+            <span class="error-msg">Jurusan pilihan 2 wajib diisi.</span>
+          </div>
+          <div class="field">
+            <label for="universitas2">Universitas Pilihan 2 <span class="req">*</span></label>
+            <input type="text" id="universitas2" name="universitas2" placeholder="Contoh: Universitas Pendidikan Indonesia">
+            <span class="error-msg">Universitas pilihan 2 wajib diisi.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field full conditional-block field-single" id="kedinasanWrap">
+        <label for="instansiKedinasan">Instansi Kedinasan <span class="req">*</span></label>
+        <input type="text" id="instansiKedinasan" name="instansiKedinasan" placeholder="Contoh: STAN, Akpol, IPDN, Poltekip, dll.">
+        <span class="error-msg">Instansi kedinasan wajib diisi.</span>
+      </div>
+
+      <div class="form-nav">
+        <button type="submit" class="btn btn-primary" id="btnSubmit">
+          <span class="spinner"></span>
+          <span class="btn-text">Simpan Data</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="confidential-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#5B6472" stroke-width="1.6"/></svg>
+      Data hanya digunakan untuk keperluan Bimbingan &amp; Konseling SMAN 1 Soreang.
+    </div>
+  </main>
+</div>
+
+<div class="seal-overlay" id="sealOverlay">
+  <div class="seal-card">
+    <svg class="wax-seal" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#7A2E2E"/>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#C6A15B" stroke-width="2"/>
+      <circle cx="50" cy="50" r="37" fill="none" stroke="#C6A15B" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M32 54 L44 65 L70 38" stroke="#F1ECE1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Data Tersimpan</h2>
+    <p>Terima kasih. Rencana masa depanmu telah tercatat dan akan menjadi perhatian BK.</p>
+    <button class="btn btn-primary" id="btnCloseSeal"><span class="btn-text">Tutup</span></button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var form = document.getElementById('jurusanForm');
+  var banner = document.getElementById('formBanner');
+  var btnSubmit = document.getElementById('btnSubmit');
+
+  function setField(el, valid){
+    var wrap = el.closest('.field');
+    if(!wrap) return;
+    wrap.classList.toggle('invalid', !valid);
+  }
+  function showBanner(msg){
+    banner.textContent = msg;
+    banner.classList.add('show');
+  }
+
+  form.querySelectorAll('input, textarea, select').forEach(function(el){
+    el.addEventListener('input', function(){
+      var wrap = el.closest('.field');
+      if(wrap) wrap.classList.remove('invalid');
+    });
+    el.addEventListener('change', function(){
+      var wrap = el.closest('.field');
+      if(wrap) wrap.classList.remove('invalid');
+    });
+  });
+
+  var bekerjaWrap = document.getElementById('bekerjaWrap');
+  var kuliahWrap = document.getElementById('kuliahWrap');
+  var kedinasanWrap = document.getElementById('kedinasanWrap');
+
+  document.querySelectorAll('#ekspektasiGrid .choice-card').forEach(function(card){
+    var input = card.querySelector('input');
+    input.addEventListener('change', function(){
+      document.querySelectorAll('#ekspektasiGrid .choice-card').forEach(function(c){ c.classList.remove('selected'); });
+      card.classList.add('selected');
+      document.getElementById('ekspektasiError').style.display = 'none';
+      bekerjaWrap.classList.toggle('show', input.value === 'Bekerja');
+      kuliahWrap.classList.toggle('show', input.value === 'Kuliah');
+      kedinasanWrap.classList.toggle('show', input.value === 'Kedinasan');
+    });
+  });
+
+  function validateForm(){
+    var ok = true;
+    var namaEl = document.getElementById('namaLengkap');
+    var namaOk = namaEl.value.trim().length > 0;
+    setField(namaEl, namaOk); if(!namaOk) ok = false;
+
+    var kelasEl = document.getElementById('kelas');
+    var kelasOk = kelasEl.value.trim().length > 0;
+    setField(kelasEl, kelasOk); if(!kelasOk) ok = false;
+
+    var rankingEl = document.getElementById('ranking');
+    var rankingOk = /^\d+$/.test(rankingEl.value.trim()) && Number(rankingEl.value) > 0;
+    setField(rankingEl, rankingOk); if(!rankingOk) ok = false;
+
+    var ekspektasiChecked = document.querySelector('input[name="ekspektasiChoice"]:checked');
+    var ekspektasiError = document.getElementById('ekspektasiError');
+    if(!ekspektasiChecked){
+      ekspektasiError.style.display = 'block';
+      ok = false;
+    } else {
+      ekspektasiError.style.display = 'none';
+      if(ekspektasiChecked.value === 'Bekerja'){
+        var el = document.getElementById('keteranganPekerjaan');
+        var fieldOk = el.value.trim().length > 0;
+        setField(el, fieldOk); if(!fieldOk) ok = false;
+      }
+      if(ekspektasiChecked.value === 'Kuliah'){
+        ['jurusan1','universitas1','jurusan2','universitas2'].forEach(function(id){
+          var el = document.getElementById(id);
+          var fieldOk = el.value.trim().length > 0;
+          setField(el, fieldOk); if(!fieldOk) ok = false;
+        });
+      }
+      if(ekspektasiChecked.value === 'Kedinasan'){
+        var el2 = document.getElementById('instansiKedinasan');
+        var fieldOk2 = el2.value.trim().length > 0;
+        setField(el2, fieldOk2); if(!fieldOk2) ok = false;
+      }
+    }
+    return ok;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!validateForm()){
+      showBanner('Mohon lengkapi data yang wajib diisi.');
+      return;
+    }
+    var ekspektasiChecked = document.querySelector('input[name="ekspektasiChoice"]:checked');
+    var payload = {
+      namaLengkap: document.getElementById('namaLengkap').value.trim(),
+      kelas: document.getElementById('kelas').value.trim(),
+      ranking: document.getElementById('ranking').value.trim(),
+      ekspektasi: ekspektasiChecked.value,
+      keteranganPekerjaan: ekspektasiChecked.value === 'Bekerja' ? document.getElementById('keteranganPekerjaan').value.trim() : '',
+      jurusan1: ekspektasiChecked.value === 'Kuliah' ? document.getElementById('jurusan1').value.trim() : '',
+      universitas1: ekspektasiChecked.value === 'Kuliah' ? document.getElementById('universitas1').value.trim() : '',
+      jurusan2: ekspektasiChecked.value === 'Kuliah' ? document.getElementById('jurusan2').value.trim() : '',
+      universitas2: ekspektasiChecked.value === 'Kuliah' ? document.getElementById('universitas2').value.trim() : '',
+      instansiKedinasan: ekspektasiChecked.value === 'Kedinasan' ? document.getElementById('instansiKedinasan').value.trim() : ''
+    };
+
+    btnSubmit.classList.add('loading');
+    btnSubmit.disabled = true;
+
+    apiCall('submitJurusan', payload).then(function(res){
+      btnSubmit.classList.remove('loading');
+      btnSubmit.disabled = false;
+      if(res && res.success){
+        document.getElementById('sealOverlay').classList.add('show');
+      } else {
+        showBanner((res && res.message) || 'Terjadi kesalahan saat menyimpan data.');
+      }
+    }).catch(function(err){
+      btnSubmit.classList.remove('loading');
+      btnSubmit.disabled = false;
+      showBanner('Gagal terhubung ke server: ' + (err && err.message ? err.message : err));
+    });
+  });
+
+  document.getElementById('btnCloseSeal').addEventListener('click', function(){
+    document.getElementById('sealOverlay').classList.remove('show');
+    form.reset();
+    document.querySelectorAll('#ekspektasiGrid .choice-card').forEach(function(c){ c.classList.remove('selected'); });
+    bekerjaWrap.classList.remove('show');
+    kuliahWrap.classList.remove('show');
+    kedinasanWrap.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
