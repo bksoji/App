@@ -1,14 +1,195 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BK SMAN 1 Soreang</title>
-  <style>
-    html, body, iframe { width: 100%; height: 100%; margin: 0; border: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard BK - SMAN 1 Soreang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbwXB1phJ0pvOZgiVl_d29pd-Pxbnd7BsVHLMdlBUCv6mwpLc_oK3s1X-mZDANNi1aVH1g/exec"></iframe>
+<div class="grain"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span>BK SMAN 1 Soreang</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Beranda</a>
+      <a href="alumni.html" class="nav-link">Track Alumni</a>
+      <a href="jurusan.html" class="nav-link">Pendataan Kelas 12</a>
+      <a href="admin.html" class="nav-link admin-link">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-page">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-slot logo-left">
+        <img src="https://i.ibb.co.com/WWqZtNfz/logo-soreang-png-2.png" alt="Logo Bimbingan Konseling"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',innerText:'LOGO\nBK'}))">
+      </div>
+      <div class="hero-text">
+        <span class="eyebrow">Bimbingan &amp; Konseling · SMA Negeri 1 Soreang</span>
+        <h1 id="greetingText">Selamat Datang 👋</h1>
+        <div class="gold-rule">
+          <svg viewBox="0 0 120 10" width="120" height="10">
+            <path d="M2 5 L118 5" stroke="#E4CE9C" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <p class="subtitle">Satu ruang untuk memantau data alumni dan rencana siswa kelas 12 setelah lulus.</p>
+        <div class="hero-date" id="todayDate"></div>
+      </div>
+      <div class="logo-slot logo-right">
+        <img src="https://i.ibb.co.com/WWqZtNfz/logo-soreang-png-2.png" alt="Logo SMAN 1 Soreang"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',innerText:'SMAN 1\nSOREANG'}))">
+      </div>
+    </div>
+  </header>
+
+  <section class="section-head">
+    <div>
+      <span class="kicker">Ringkasan Data</span>
+      <h2>Sekilas Angka</h2>
+    </div>
+  </section>
+
+  <div class="stats-row">
+    <div class="stat-card" style="animation-delay:100ms">
+      <div class="stat-label">Total Alumni Tercatat</div>
+      <div class="stat-value" id="statTotalAlumni">0</div>
+      <div class="stat-sub">dari formulir Track Alumni</div>
+    </div>
+    <div class="stat-card" style="animation-delay:200ms">
+      <div class="stat-label">Total Pendataan Kelas 12</div>
+      <div class="stat-value" id="statTotalJurusan">0</div>
+      <div class="stat-sub">dari formulir Pendataan Jurusan</div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card" style="animation-delay:260ms">
+      <h3>Status Alumni Setelah Lulus</h3>
+      <p class="chart-note">Berdasarkan seluruh data yang masuk di Track Alumni</p>
+      <div class="chart-wrap"><canvas id="chartAlumni"></canvas></div>
+      <div class="chart-empty hidden" id="chartAlumniEmpty">Belum ada data alumni yang masuk.</div>
+    </div>
+    <div class="chart-card" style="animation-delay:340ms">
+      <h3>Ekspektasi Siswa Kelas 12</h3>
+      <p class="chart-note">Berdasarkan seluruh data yang masuk di Pendataan Jurusan</p>
+      <div class="chart-wrap"><canvas id="chartJurusan"></canvas></div>
+      <div class="chart-empty hidden" id="chartJurusanEmpty">Belum ada data pendataan jurusan yang masuk.</div>
+    </div>
+  </div>
+
+  <section class="section-head">
+    <div>
+      <span class="kicker">Akses Fitur</span>
+      <h2>Pilih Fitur yang Ingin Dibuka</h2>
+      <p>Fitur lain akan menyusul seiring kebutuhan sekolah.</p>
+    </div>
+  </section>
+
+  <div class="features-row">
+    <a class="feature-card" href="alumni.html" style="animation-delay:120ms">
+      <div class="ficon">🎓</div>
+      <h3>Track Alumni</h3>
+      <p>Catat dan pantau perjalanan alumni SMAN 1 Soreang setelah lulus — kuliah, bekerja, TNI/Polisi, atau lainnya.</p>
+      <span class="flink">Buka Fitur
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+    <a class="feature-card" href="jurusan.html" style="animation-delay:220ms">
+      <div class="ficon">📋</div>
+      <h3>Pendataan Jurusan Kelas 12</h3>
+      <p>Kumpulkan rencana siswa kelas 12 setelah lulus: bekerja, melanjutkan kuliah, atau masuk kedinasan.</p>
+      <span class="flink">Buka Fitur
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+  </div>
+
+  <div class="foot-note">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#5B6472" stroke-width="1.6"/></svg>
+    Data hanya digunakan untuk keperluan Bimbingan &amp; Konseling SMAN 1 Soreang.
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var hour = new Date().getHours();
+  var sapaan = 'Selamat Malam';
+  if (hour >= 4 && hour < 11) sapaan = 'Selamat Pagi';
+  else if (hour >= 11 && hour < 15) sapaan = 'Selamat Siang';
+  else if (hour >= 15 && hour < 18) sapaan = 'Selamat Sore';
+  document.getElementById('greetingText').textContent = sapaan + ' 👋';
+
+  var hariList = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  var bulanList = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var now = new Date();
+  document.getElementById('todayDate').textContent =
+    hariList[now.getDay()] + ', ' + now.getDate() + ' ' + bulanList[now.getMonth()] + ' ' + now.getFullYear();
+
+  var navyPalette = ['#0B1F3A','#C6A15B','#7A2E2E','#5B6472','#2F7A54','#16335E'];
+  var chartAlumniInst = null, chartJurusanInst = null;
+
+  function renderDonut(canvasId, emptyId, dataObj, total){
+    var ctx = document.getElementById(canvasId);
+    if (total === 0){
+      ctx.closest('.chart-wrap').classList.add('hidden');
+      document.getElementById(emptyId).classList.remove('hidden');
+      return;
+    }
+    if (chartAlumniInst) chartAlumniInst.destroy();
+    var labels = Object.keys(dataObj);
+    var values = labels.map(function(k){ return dataObj[k]; });
+    chartAlumniInst = new Chart(ctx, {
+      type: 'doughnut',
+      data: { labels: labels, datasets: [{ data: values, backgroundColor: navyPalette, borderColor:'#FFFFFF', borderWidth:2 }] },
+      options: { responsive:true, maintainAspectRatio:false, cutout:'62%',
+        plugins:{ legend:{ position:'bottom', labels:{ font:{ family:"'Plus Jakarta Sans'", size:11 }, color:'#5B6472', boxWidth:10, padding:12 } } } }
+    });
+  }
+
+  function renderBar(canvasId, emptyId, dataObj, total){
+    var ctx = document.getElementById(canvasId);
+    if (total === 0){
+      ctx.closest('.chart-wrap').classList.add('hidden');
+      document.getElementById(emptyId).classList.remove('hidden');
+      return;
+    }
+    if (chartJurusanInst) chartJurusanInst.destroy();
+    var labels = Object.keys(dataObj);
+    var values = labels.map(function(k){ return dataObj[k]; });
+    chartJurusanInst = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: labels, datasets: [{ data: values, backgroundColor:'#0B1F3A', borderRadius:8, maxBarThickness:46 }] },
+      options: { responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ display:false } },
+        scales:{ x:{ grid:{ display:false }, ticks:{ color:'#5B6472', font:{ family:"'Plus Jakarta Sans'", size:11 } } },
+                 y:{ beginAtZero:true, ticks:{ precision:0, color:'#5B6472' }, grid:{ color:'#F1ECE1' } } } }
+    });
+  }
+
+  function applyStats(stats){
+    document.getElementById('statTotalAlumni').textContent = stats.totalAlumni || 0;
+    document.getElementById('statTotalJurusan').textContent = stats.totalJurusan12 || 0;
+    renderDonut('chartAlumni', 'chartAlumniEmpty', stats.alumniPilihan || {}, stats.totalAlumni || 0);
+    renderBar('chartJurusan', 'chartJurusanEmpty', stats.jurusanEkspektasi || {}, stats.totalJurusan12 || 0);
+  }
+
+  apiCall('getDashboardStats').then(applyStats).catch(function(err){
+    console.error(err);
+    document.getElementById('chartAlumniEmpty').classList.remove('hidden');
+    document.getElementById('chartJurusanEmpty').classList.remove('hidden');
+  });
+})();
+</script>
 </body>
 </html>
