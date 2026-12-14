@@ -1,7 +1,7 @@
 /* ============================================================
    KONFIGURASI: GANTI DENGAN URL /exec GAS ANDA
    ============================================================ */
-window.API_BASE = 'https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec';
+window.API_BASE = 'https://script.google.com/macros/s/AKfycbwXB1phJ0pvOZgiVl_d29pd-Pxbnd7BsVHLMdlBUCv6mwpLc_oK3s1X-mZDANNi1aVH1g/exec';
 
 /* ============================================================
    Helper: panggil API GAS via fetch (hindari preflight CORS)
