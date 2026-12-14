@@ -250,7 +250,7 @@
     apiCall('checkLogin', { username: u, password: p }).then(function(res){
       btn.classList.remove('loading'); btn.disabled = false;
       if(res && res.success){
-        setAdminSession(res.token);
+        setAdminSession();
         loginView.classList.add('hidden');
         adminView.classList.remove('hidden');
         initAdmin();
