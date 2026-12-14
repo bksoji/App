@@ -4,16 +4,14 @@
 window.API_BASE = 'https://script.google.com/macros/s/AKfycbwXB1phJ0pvOZgiVl_d29pd-Pxbnd7BsVHLMdlBUCv6mwpLc_oK3s1X-mZDANNi1aVH1g/exec';
 
 /* ============================================================
-   Helper: panggil API GAS via fetch (hindari preflight CORS)
+   Helper: panggil API GAS via fetch
    ============================================================ */
 window.apiCall = function(action, payload){
   payload = payload || {};
-  // Untuk GET (stats publik), kirim via query string
   if (action === 'getDashboardStats') {
     var url = window.API_BASE + '?action=' + encodeURIComponent(action);
     return fetch(url).then(function(r){ return r.json(); });
   }
-  // Untuk POST, pakai text/plain agar tidak memicu preflight OPTIONS
   var body = JSON.stringify(Object.assign({}, payload, { action: action }));
   return fetch(window.API_BASE, {
     method: 'POST',
@@ -30,20 +28,16 @@ window.escHtml = function(s){
   });
 };
 
-/* Helper: cek status login admin */
+/* Helper: status login admin (tanpa token) */
 window.isAdminLogged = function(){
   return sessionStorage.getItem('bk_admin_logged') === '1';
 };
-window.getAdminToken = function(){
-  return sessionStorage.getItem('bk_admin_token') || '';
-};
-window.setAdminSession = function(token){
+window.setAdminSession = function(){
   sessionStorage.setItem('bk_admin_logged', '1');
-  sessionStorage.setItem('bk_admin_token', token);
 };
 window.clearAdminSession = function(){
   sessionStorage.removeItem('bk_admin_logged');
-  sessionStorage.removeItem('bk_admin_token');
+  sessionStorage.removeItem('bk_admin_token'); // bersihkan sisa token lama
 };
 
 /* Helper: download base64 */
