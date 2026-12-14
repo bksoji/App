@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking Data Alumni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span>BK SMAN 1 Soreang</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="alumni.html" class="nav-link active">Track Alumni</a>
+      <a href="jurusan.html" class="nav-link">Pendataan Kelas 12</a>
+      <a href="admin.html" class="nav-link admin-link">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-slot logo-left">
+        <img src="https://i.ibb.co.com/WWqZtNfz/logo-soreang-png-2.png" alt="Logo Bimbingan Konseling"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',innerText:'LOGO\nBK'}))">
+      </div>
+      <div class="hero-text">
+        <span class="eyebrow">Bimbingan &amp; Konseling · SMA Negeri 1 Soreang</span>
+        <h1>Tracking Data Alumni</h1>
+        <div class="gold-rule">
+          <svg viewBox="0 0 120 10" width="120" height="10">
+            <path d="M2 5 L118 5" stroke="#E4CE9C" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <p class="subtitle">Bantu sekolah memetakan perjalanan alumni dengan mengisi data terkini di bawah ini.</p>
+      </div>
+      <div class="logo-slot logo-right">
+        <img src="https://i.ibb.co.com/WWqZtNfz/logo-soreang-png-2.png" alt="Logo SMAN 1 Soreang"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',innerText:'SMAN 1\nSOREANG'}))">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <form class="card" id="alumniForm" novalidate>
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="panel-head">
+        <span class="kicker">Formulir Alumni</span>
+        <h2>Data Diri &amp; Perjalanan Setelah Lulus</h2>
+      </div>
+
+      <div class="banner" id="formBanner"></div>
+
+      <div class="field-grid">
+        <div class="field full">
+          <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="namaLengkap" name="namaLengkap" placeholder="Contoh: Muhammad Fikri Ramadhan">
+          <span class="error-msg">Nama lengkap wajib diisi.</span>
+        </div>
+        <div class="field">
+          <label for="noHp">No. HP <span class="req">*</span></label>
+          <input type="tel" id="noHp" name="noHp" placeholder="08xx-xxxx-xxxx">
+          <span class="error-msg">Nomor HP wajib diisi dengan benar.</span>
+        </div>
+        <div class="field">
+          <label for="tahunLulus">Tahun Lulus <span class="req">*</span></label>
+          <select id="tahunLulus" name="tahunLulus">
+            <option value="" disabled selected>Pilih tahun</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+          </select>
+          <span class="error-msg">Tahun lulus wajib dipilih.</span>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Kegiatan Saat Ini <span class="req">*</span></label>
+        <div class="choice-grid cols-4" id="pilihanGrid">
+          <label class="choice-card"><input type="radio" name="pilihanChoice" value="Kuliah"><span class="icon">🎓</span>Kuliah</label>
+          <label class="choice-card"><input type="radio" name="pilihanChoice" value="Kerja"><span class="icon">💼</span>Kerja</label>
+          <label class="choice-card"><input type="radio" name="pilihanChoice" value="TNI/Polisi"><span class="icon">🎖️</span>TNI / Polisi</label>
+          <label class="choice-card"><input type="radio" name="pilihanChoice" value="Lainnya"><span class="icon">✒️</span>Lainnya</label>
+        </div>
+        <span class="error-msg" id="pilihanError" style="display:none;">Pilih salah satu kegiatan saat ini.</span>
+      </div>
+
+      <div class="subgroup conditional-block" id="kuliahWrap">
+        <span class="subgroup-title">Data Kuliah</span>
+        <div class="field-grid">
+          <div class="field">
+            <label for="jurusan">Jurusan <span class="req">*</span></label>
+            <input type="text" id="jurusan" name="jurusan" placeholder="Contoh: Teknik Informatika">
+            <span class="error-msg">Jurusan wajib diisi.</span>
+          </div>
+          <div class="field">
+            <label for="universitas">Universitas <span class="req">*</span></label>
+            <input type="text" id="universitas" name="universitas" placeholder="Contoh: Universitas Padjadjaran">
+            <span class="error-msg">Universitas wajib diisi.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subgroup conditional-block" id="kerjaWrap">
+        <span class="subgroup-title">Data Pekerjaan</span>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="namaPerusahaan">Nama Perusahaan / Tempat Kerja <span class="req">*</span></label>
+            <input type="text" id="namaPerusahaan" name="namaPerusahaan" placeholder="Contoh: PT Maju Bersama">
+            <span class="error-msg">Nama perusahaan / tempat kerja wajib diisi.</span>
+          </div>
+          <div class="field full">
+            <label for="keteranganInstansi">Keterangan Instansi / Tempat Kerja <span class="req">*</span></label>
+            <textarea id="keteranganInstansi" name="keteranganInstansi" placeholder="Contoh: Bidang usaha, posisi/jabatan, lokasi kerja, dll." style="min-height:90px;"></textarea>
+            <span class="error-msg">Keterangan instansi / tempat kerja wajib diisi.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field full conditional-block field-single" id="lainnyaWrap">
+        <label for="keteranganLainnya">Keterangan Lainnya <span class="req">*</span></label>
+        <input type="text" id="keteranganLainnya" name="keteranganLainnya" placeholder="Sebutkan kegiatan Anda saat ini...">
+        <span class="error-msg">Keterangan wajib diisi.</span>
+      </div>
+
+      <div class="form-nav">
+        <button type="submit" class="btn btn-primary" id="btnSubmit">
+          <span class="spinner"></span>
+          <span class="btn-text">Simpan Data</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="confidential-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#5B6472" stroke-width="1.6"/></svg>
+      Data hanya digunakan untuk keperluan pendataan alumni oleh sekolah.
+    </div>
+  </main>
+</div>
+
+<div class="seal-overlay" id="sealOverlay">
+  <div class="seal-card">
+    <svg class="wax-seal" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#7A2E2E"/>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#C6A15B" stroke-width="2"/>
+      <circle cx="50" cy="50" r="37" fill="none" stroke="#C6A15B" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M32 54 L44 65 L70 38" stroke="#F1ECE1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Data Tersimpan</h2>
+    <p>Terima kasih. Data alumni Anda telah tercatat dalam sistem sekolah.</p>
+    <button class="btn btn-primary" id="btnCloseSeal"><span class="btn-text">Tutup</span></button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var form = document.getElementById('alumniForm');
+  var banner = document.getElementById('formBanner');
+  var btnSubmit = document.getElementById('btnSubmit');
+
+  function setField(el, valid){
+    var wrap = el.closest('.field');
+    if(!wrap) return;
+    wrap.classList.toggle('invalid', !valid);
+  }
+  function showBanner(msg){
+    banner.textContent = msg;
+    banner.classList.add('show');
+  }
+
+  form.querySelectorAll('input, textarea, select').forEach(function(el){
+    el.addEventListener('input', function(){
+      var wrap = el.closest('.field');
+      if(wrap) wrap.classList.remove('invalid');
+    });
+    el.addEventListener('change', function(){
+      var wrap = el.closest('.field');
+      if(wrap) wrap.classList.remove('invalid');
+    });
+  });
+
+  var kuliahWrap = document.getElementById('kuliahWrap');
+  var kerjaWrap = document.getElementById('kerjaWrap');
+  var lainnyaWrap = document.getElementById('lainnyaWrap');
+
+  document.querySelectorAll('#pilihanGrid .choice-card').forEach(function(card){
+    var input = card.querySelector('input');
+    input.addEventListener('change', function(){
+      document.querySelectorAll('#pilihanGrid .choice-card').forEach(function(c){ c.classList.remove('selected'); });
+      card.classList.add('selected');
+      document.getElementById('pilihanError').style.display = 'none';
+      kuliahWrap.classList.toggle('show', input.value === 'Kuliah');
+      kerjaWrap.classList.toggle('show', input.value === 'Kerja');
+      lainnyaWrap.classList.toggle('show', input.value === 'Lainnya');
+    });
+  });
+
+  function validateForm(){
+    var ok = true;
+    var namaEl = document.getElementById('namaLengkap');
+    var namaOk = namaEl.value.trim().length > 0;
+    setField(namaEl, namaOk); if(!namaOk) ok = false;
+
+    var hpEl = document.getElementById('noHp');
+    var hpOk = /^[0-9+\-\s]{8,15}$/.test(hpEl.value.trim());
+    setField(hpEl, hpOk); if(!hpOk) ok = false;
+
+    var tahunEl = document.getElementById('tahunLulus');
+    var tahunOk = tahunEl.value.trim().length > 0;
+    setField(tahunEl, tahunOk); if(!tahunOk) ok = false;
+
+    var pilihanChecked = document.querySelector('input[name="pilihanChoice"]:checked');
+    var pilihanError = document.getElementById('pilihanError');
+    if(!pilihanChecked){
+      pilihanError.style.display = 'block';
+      ok = false;
+    } else {
+      pilihanError.style.display = 'none';
+      if(pilihanChecked.value === 'Kuliah'){
+        ['jurusan','universitas'].forEach(function(id){
+          var el = document.getElementById(id);
+          var fieldOk = el.value.trim().length > 0;
+          setField(el, fieldOk); if(!fieldOk) ok = false;
+        });
+      }
+      if(pilihanChecked.value === 'Kerja'){
+        ['namaPerusahaan','keteranganInstansi'].forEach(function(id){
+          var el = document.getElementById(id);
+          var fieldOk = el.value.trim().length > 0;
+          setField(el, fieldOk); if(!fieldOk) ok = false;
+        });
+      }
+      if(pilihanChecked.value === 'Lainnya'){
+        var el = document.getElementById('keteranganLainnya');
+        var fieldOk = el.value.trim().length > 0;
+        setField(el, fieldOk); if(!fieldOk) ok = false;
+      }
+    }
+    return ok;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!validateForm()){
+      showBanner('Mohon lengkapi data yang wajib diisi.');
+      return;
+    }
+    var pilihanChecked = document.querySelector('input[name="pilihanChoice"]:checked');
+    var payload = {
+      namaLengkap: document.getElementById('namaLengkap').value.trim(),
+      noHp: document.getElementById('noHp').value.trim(),
+      tahunLulus: document.getElementById('tahunLulus').value.trim(),
+      pilihan: pilihanChecked.value,
+      jurusan: pilihanChecked.value === 'Kuliah' ? document.getElementById('jurusan').value.trim() : '',
+      universitas: pilihanChecked.value === 'Kuliah' ? document.getElementById('universitas').value.trim() : '',
+      namaPerusahaan: pilihanChecked.value === 'Kerja' ? document.getElementById('namaPerusahaan').value.trim() : '',
+      keteranganInstansi: pilihanChecked.value === 'Kerja' ? document.getElementById('keteranganInstansi').value.trim() : '',
+      keteranganLainnya: pilihanChecked.value === 'Lainnya' ? document.getElementById('keteranganLainnya').value.trim() : ''
+    };
+
+    btnSubmit.classList.add('loading');
+    btnSubmit.disabled = true;
+
+    apiCall('submitAlumni', payload).then(function(res){
+      btnSubmit.classList.remove('loading');
+      btnSubmit.disabled = false;
+      if(res && res.success){
+        document.getElementById('sealOverlay').classList.add('show');
+      } else {
+        showBanner((res && res.message) || 'Terjadi kesalahan saat menyimpan data.');
+      }
+    }).catch(function(err){
+      btnSubmit.classList.remove('loading');
+      btnSubmit.disabled = false;
+      showBanner('Gagal terhubung ke server: ' + (err && err.message ? err.message : err));
+    });
+  });
+
+  document.getElementById('btnCloseSeal').addEventListener('click', function(){
+    document.getElementById('sealOverlay').classList.remove('show');
+    form.reset();
+    document.querySelectorAll('#pilihanGrid .choice-card').forEach(function(c){ c.classList.remove('selected'); });
+    kuliahWrap.classList.remove('show');
+    kerjaWrap.classList.remove('show');
+    lainnyaWrap.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
