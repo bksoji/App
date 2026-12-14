@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel · BK SMAN 1 Soreang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
+      <span>BK SMAN 1 Soreang</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="alumni.html" class="nav-link">Track Alumni</a>
+      <a href="jurusan.html" class="nav-link">Pendataan Kelas 12</a>
+      <a href="admin.html" class="nav-link admin-link active">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-page">
+
+  <div class="admin-login-wrap" id="loginView">
+    <div class="admin-login-card">
+      <span class="kicker" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-500);">Admin Panel</span>
+      <h2>Masuk sebagai Admin</h2>
+      <p>Masukkan username dan password untuk mengakses dashboard admin.</p>
+      <div class="banner" id="loginBanner"></div>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" placeholder="Username" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" id="btnLogin">
+          <span class="spinner"></span>
+          <span class="btn-text">Masuk</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminView" class="hidden">
+    <div class="admin-topbar">
+      <div>
+        <h2>Dashboard Admin BK</h2>
+        <div class="admin-who">Masuk sebagai <b>hanifah</b> · <span id="adminToday"></span></div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="btnLogout">Logout</button>
+    </div>
+
+    <div class="admin-stats-grid">
+      <div class="stat-card" style="animation-delay:80ms">
+        <div class="stat-label">Total Alumni</div>
+        <div class="stat-value" id="aStatAlumni">0</div>
+        <div class="stat-sub">Track Alumni</div>
+      </div>
+      <div class="stat-card" style="animation-delay:160ms">
+        <div class="stat-label">Total Kelas 12</div>
+        <div class="stat-value" id="aStatJurusan">0</div>
+        <div class="stat-sub">Pendataan Jurusan</div>
+      </div>
+      <div class="stat-card" style="animation-delay:240ms">
+        <div class="stat-label">Alumni Kuliah</div>
+        <div class="stat-value" id="aStatKuliah">0</div>
+        <div class="stat-sub">dari Track Alumni</div>
+      </div>
+      <div class="stat-card" style="animation-delay:320ms">
+        <div class="stat-label">Kelas 12 Kuliah</div>
+        <div class="stat-value" id="aStatJurusanKuliah">0</div>
+        <div class="stat-sub">ekspektasi kuliah</div>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="overview">Ringkasan &amp; Grafik</button>
+      <button class="admin-tab" data-tab="alumni">Data Alumni</button>
+      <button class="admin-tab" data-tab="jurusan">Data Kelas 12</button>
+    </div>
+
+    <div id="tab-overview">
+      <div class="admin-panel">
+        <h3>Grafik Status Alumni</h3>
+        <p class="panel-sub">Distribusi kegiatan alumni setelah lulus.</p>
+        <div class="admin-charts-grid">
+          <div class="chart-card">
+            <div class="chart-wrap"><canvas id="aChartAlumniDonut"></canvas></div>
+            <div class="chart-empty hidden" id="aChartAlumniDonutEmpty">Belum ada data alumni.</div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-wrap"><canvas id="aChartAlumniTahun"></canvas></div>
+            <div class="chart-empty hidden" id="aChartAlumniTahunEmpty">Belum ada data tahun lulus.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h3>Grafik Ekspektasi Kelas 12</h3>
+        <p class="panel-sub">Distribusi ekspektasi siswa kelas 12 setelah lulus.</p>
+        <div class="admin-charts-grid">
+          <div class="chart-card">
+            <div class="chart-wrap"><canvas id="aChartJurusanBar"></canvas></div>
+            <div class="chart-empty hidden" id="aChartJurusanBarEmpty">Belum ada data kelas 12.</div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-wrap"><canvas id="aChartJurusanKelas"></canvas></div>
+            <div class="chart-empty hidden" id="aChartJurusanKelasEmpty">Belum ada data per kelas.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h3>Grafik Universitas Terfavorit</h3>
+        <p class="panel-sub">Top universitas pilihan 1 siswa kelas 12 (kuliah).</p>
+        <div class="chart-card">
+          <div class="chart-wrap" style="height:280px;"><canvas id="aChartTopUniv"></canvas></div>
+          <div class="chart-empty hidden" id="aChartTopUnivEmpty">Belum ada data universitas pilihan.</div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h3>Grafik Universitas Alumni</h3>
+        <p class="panel-sub">Universitas yang diisi alumni (yang sedang kuliah).</p>
+        <div class="chart-card">
+          <div class="chart-wrap" style="height:280px;"><canvas id="aChartAlumniUniv"></canvas></div>
+          <div class="chart-empty hidden" id="aChartAlumniUnivEmpty">Belum ada data universitas alumni.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-alumni" class="hidden">
+      <div class="admin-panel">
+        <h3>Data Alumni</h3>
+        <p class="panel-sub">Semua data yang masuk dari formulir Track Alumni.</p>
+        <div class="admin-actions">
+          <button class="btn btn-gold btn-sm" id="btnExportAlumniExcel">📊 Export Excel</button>
+          <button class="btn btn-gold btn-sm" id="btnExportAlumniWord">📄 Export Word</button>
+          <button class="btn btn-gold btn-sm" id="btnExportAlumniPdf">📕 Export PDF</button>
+        </div>
+        <div class="admin-search">
+          <input type="text" id="searchAlumni" placeholder="Cari nama, HP, tahun, pilihan...">
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="tableAlumni">
+            <thead><tr>
+              <th>Waktu</th><th>Nama Lengkap</th><th>No HP</th><th>Tahun Lulus</th>
+              <th>Pilihan</th><th>Jurusan</th><th>Universitas</th>
+              <th>Perusahaan</th><th>Keterangan Instansi</th><th>Lainnya</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="admin-empty hidden" id="emptyAlumni">Belum ada data alumni.</div>
+      </div>
+    </div>
+
+    <div id="tab-jurusan" class="hidden">
+      <div class="admin-panel">
+        <h3>Data Pendataan Kelas 12</h3>
+        <p class="panel-sub">Semua data yang masuk dari formulir Pendataan Jurusan Kelas 12.</p>
+        <div class="admin-actions">
+          <button class="btn btn-gold btn-sm" id="btnExportJurusanExcel">📊 Export Excel</button>
+          <button class="btn btn-gold btn-sm" id="btnExportJurusanWord">📄 Export Word</button>
+          <button class="btn btn-gold btn-sm" id="btnExportJurusanPdf">📕 Export PDF</button>
+        </div>
+        <div class="admin-search">
+          <input type="text" id="searchJurusan" placeholder="Cari nama, kelas, ekspektasi...">
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="tableJurusan">
+            <thead><tr>
+              <th>Waktu</th><th>Nama Lengkap</th><th>Kelas</th><th>Ranking</th>
+              <th>Ekspektasi</th><th>Ket. Pekerjaan</th>
+              <th>Jurusan 1</th><th>Univ 1</th><th>Jurusan 2</th><th>Univ 2</th>
+              <th>Instansi Kedinasan</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="admin-empty hidden" id="emptyJurusan">Belum ada data pendataan kelas 12.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var PALETTE = ['#0B1F3A','#C6A15B','#7A2E2E','#5B6472','#2F7A54','#16335E','#B08A42','#9AA2AF'];
+  var charts = {};
+  var alumniRows = [];
+  var jurusanRows = [];
+
+  function destroyChart(id){
+    if(charts[id]){ charts[id].destroy(); delete charts[id]; }
+  }
+  function showEmpty(canvasId, emptyId){
+    var c = document.getElementById(canvasId);
+    if(c) c.closest('.chart-wrap').classList.add('hidden');
+    var e = document.getElementById(emptyId);
+    if(e) e.classList.remove('hidden');
+  }
+  function showCanvas(canvasId, emptyId){
+    var c = document.getElementById(canvasId);
+    if(c) c.closest('.chart-wrap').classList.remove('hidden');
+    var e = document.getElementById(emptyId);
+    if(e) e.classList.add('hidden');
+  }
+
+  var loginView = document.getElementById('loginView');
+  var adminView = document.getElementById('adminView');
+  var loginBanner = document.getElementById('loginBanner');
+
+  function showLoginBanner(msg){
+    loginBanner.textContent = msg;
+    loginBanner.classList.add('show');
+  }
+  function hideLoginBanner(){
+    loginBanner.classList.remove('show');
+  }
+
+  if (isAdminLogged()){
+    loginView.classList.add('hidden');
+    adminView.classList.remove('hidden');
+    initAdmin();
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    hideLoginBanner();
+    var u = document.getElementById('adminUsername').value.trim();
+    var p = document.getElementById('adminPassword').value.trim();
+    if(!u || !p){ showLoginBanner('Username dan password wajib diisi.'); return; }
+
+    var btn = document.getElementById('btnLogin');
+    btn.classList.add('loading'); btn.disabled = true;
+
+    apiCall('checkLogin', { username: u, password: p }).then(function(res){
+      btn.classList.remove('loading'); btn.disabled = false;
+      if(res && res.success){
+        setAdminSession(res.token);
+        loginView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        initAdmin();
+      } else {
+        showLoginBanner((res && res.message) || 'Login gagal.');
+      }
+    }).catch(function(err){
+      btn.classList.remove('loading'); btn.disabled = false;
+      showLoginBanner('Gagal terhubung: ' + (err && err.message ? err.message : err));
+    });
+  });
+
+  document.getElementById('btnLogout').addEventListener('click', function(){
+    clearAdminSession();
+    adminView.classList.add('hidden');
+    loginView.classList.remove('hidden');
+    document.getElementById('adminPassword').value = '';
+    hideLoginBanner();
+  });
+
+  document.querySelectorAll('.admin-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.admin-tab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      var target = tab.getAttribute('data-tab');
+      ['overview','alumni','jurusan'].forEach(function(t){
+        var el = document.getElementById('tab-' + t);
+        if(el) el.classList.toggle('hidden', t !== target);
+      });
+    });
+  });
+
+  var hariList = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  var bulanList = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var now = new Date();
+  document.getElementById('adminToday').textContent =
+    hariList[now.getDay()] + ', ' + now.getDate() + ' ' + bulanList[now.getMonth()] + ' ' + now.getFullYear();
+
+  function initAdmin(){
+    loadStats();
+    loadAlumniData();
+    loadJurusanData();
+  }
+
+  function loadStats(){
+    apiCall('adminGetStats', { token: getAdminToken() }).then(renderStats).catch(function(err){
+      console.error(err);
+    });
+  }
+
+  function renderStats(stats){
+    var b = stats.base || {};
+    document.getElementById('aStatAlumni').textContent = b.totalAlumni || 0;
+    document.getElementById('aStatJurusan').textContent = b.totalJurusan12 || 0;
+    document.getElementById('aStatKuliah').textContent = (b.alumniPilihan && b.alumniPilihan['Kuliah']) || 0;
+    document.getElementById('aStatJurusanKuliah').textContent = (b.jurusanEkspektasi && b.jurusanEkspektasi['Kuliah']) || 0;
+
+    var ap = b.alumniPilihan || {};
+    var apTotal = b.totalAlumni || 0;
+    if(apTotal > 0){
+      showCanvas('aChartAlumniDonut','aChartAlumniDonutEmpty');
+      destroyChart('aChartAlumniDonut');
+      charts['aChartAlumniDonut'] = new Chart(document.getElementById('aChartAlumniDonut'), {
+        type:'doughnut',
+        data:{ labels:Object.keys(ap), datasets:[{ data:Object.values(ap), backgroundColor:PALETTE, borderColor:'#fff', borderWidth:2 }] },
+        options:{ responsive:true, maintainAspectRatio:false, cutout:'60%',
+          plugins:{ legend:{ position:'bottom', labels:{ font:{family:"'Plus Jakarta Sans'",size:11}, color:'#5B6472', boxWidth:10, padding:12 } } } }
+      });
+    } else { showEmpty('aChartAlumniDonut','aChartAlumniDonutEmpty'); }
+
+    var pt = stats.alumniPerTahun || {};
+    if(Object.keys(pt).length > 0){
+      showCanvas('aChartAlumniTahun','aChartAlumniTahunEmpty');
+      destroyChart('aChartAlumniTahun');
+      var years = Object.keys(pt).sort();
+      charts['aChartAlumniTahun'] = new Chart(document.getElementById('aChartAlumniTahun'), {
+        type:'bar',
+        data:{ labels:years, datasets:[{ label:'Jumlah Alumni', data:years.map(function(y){return pt[y];}), backgroundColor:'#0B1F3A', borderRadius:8, maxBarThickness:46 }] },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{ display:false } },
+          scales:{ x:{ grid:{display:false}, ticks:{ color:'#5B6472' } }, y:{ beginAtZero:true, ticks:{ precision:0, color:'#5B6472' }, grid:{ color:'#F1ECE1' } } } }
+      });
+    } else { showEmpty('aChartAlumniTahun','aChartAlumniTahunEmpty'); }
+
+    var je = b.jurusanEkspektasi || {};
+    var jeTotal = b.totalJurusan12 || 0;
+    if(jeTotal > 0){
+      showCanvas('aChartJurusanBar','aChartJurusanBarEmpty');
+      destroyChart('aChartJurusanBar');
+      charts['aChartJurusanBar'] = new Chart(document.getElementById('aChartJurusanBar'), {
+        type:'bar',
+        data:{ labels:Object.keys(je), datasets:[{ label:'Jumlah', data:Object.values(je), backgroundColor:['#0B1F3A','#C6A15B','#7A2E2E'], borderRadius:8, maxBarThickness:60 }] },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{ display:false } },
+          scales:{ x:{ grid:{display:false}, ticks:{ color:'#5B6472' } }, y:{ beginAtZero:true, ticks:{ precision:0, color:'#5B6472' }, grid:{ color:'#F1ECE1' } } } }
+      });
+    } else { showEmpty('aChartJurusanBar','aChartJurusanBarEmpty'); }
+
+    var pk = stats.jurusanPerKelas || {};
+    var kelasKeys = Object.keys(pk).sort(function(a,b){ return parseFloat(a)-parseFloat(b); });
+    if(kelasKeys.length > 0){
+      showCanvas('aChartJurusanKelas','aChartJurusanKelasEmpty');
+      destroyChart('aChartJurusanKelas');
+      charts['aChartJurusanKelas'] = new Chart(document.getElementById('aChartJurusanKelas'), {
+        type:'bar',
+        data:{
+          labels: kelasKeys,
+          datasets:[
+            { label:'Bekerja', data: kelasKeys.map(function(k){return pk[k]['Bekerja']||0;}), backgroundColor:'#5B6472', borderRadius:4 },
+            { label:'Kuliah', data: kelasKeys.map(function(k){return pk[k]['Kuliah']||0;}), backgroundColor:'#0B1F3A', borderRadius:4 },
+            { label:'Kedinasan', data: kelasKeys.map(function(k){return pk[k]['Kedinasan']||0;}), backgroundColor:'#C6A15B', borderRadius:4 }
+          ]
+        },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{ position:'bottom', labels:{ font:{family:"'Plus Jakarta Sans'",size:11}, color:'#5B6472', boxWidth:10, padding:10 } } },
+          scales:{ x:{ stacked:true, grid:{display:false}, ticks:{ color:'#5B6472', font:{size:10} } },
+                   y:{ stacked:true, beginAtZero:true, ticks:{ precision:0, color:'#5B6472' }, grid:{ color:'#F1ECE1' } } } }
+      });
+    } else { showEmpty('aChartJurusanKelas','aChartJurusanKelasEmpty'); }
+
+    renderTopBar('aChartTopUniv','aChartTopUnivEmpty', stats.topUniv1 || {}, 'Pilihan 1 Kelas 12');
+    renderTopBar('aChartAlumniUniv','aChartAlumniUnivEmpty', stats.alumniPerUniversitas || {}, 'Alumni Kuliah');
+  }
+
+  function renderTopBar(canvasId, emptyId, obj, label){
+    var entries = Object.keys(obj).map(function(k){ return [k, obj[k]]; });
+    entries.sort(function(a,b){ return b[1]-a[1]; });
+    entries = entries.slice(0, 8);
+    if(entries.length === 0){ showEmpty(canvasId, emptyId); return; }
+    showCanvas(canvasId, emptyId);
+    destroyChart(canvasId);
+    charts[canvasId] = new Chart(document.getElementById(canvasId), {
+      type:'bar',
+      data:{ labels: entries.map(function(e){return e[0];}),
+             datasets:[{ label:label, data: entries.map(function(e){return e[1];}), backgroundColor:'#0B1F3A', borderRadius:8, maxBarThickness:32 }] },
+      options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ display:false } },
+        scales:{ x:{ beginAtZero:true, ticks:{ precision:0, color:'#5B6472' }, grid:{ color:'#F1ECE1' } },
+                 y:{ grid:{display:false}, ticks:{ color:'#5B6472', font:{size:11} } } } }
+    });
+  }
+
+  function loadAlumniData(){
+    apiCall('adminGetAlumni', { token: getAdminToken() }).then(function(res){
+      alumniRows = (res && res.rows) || [];
+      renderAlumniTable();
+    }).catch(function(err){
+      console.error(err);
+      alumniRows = [];
+      renderAlumniTable();
+    });
+  }
+
+  function badgeClass(val){
+    if(val === 'Kuliah') return 'badge-kuliah';
+    if(val === 'Kerja') return 'badge-kerja';
+    if(val === 'TNI/Polisi') return 'badge-tni';
+    if(val === 'Kedinasan') return 'badge-kedinasan';
+    return 'badge-lainnya';
+  }
+
+  function renderAlumniTable(){
+    var tbody = document.querySelector('#tableAlumni tbody');
+    var empty = document.getElementById('emptyAlumni');
+    var q = (document.getElementById('searchAlumni').value || '').toLowerCase().trim();
+    var filtered = alumniRows.filter(function(r){
+      if(!q) return true;
+      return [r.namaLengkap,r.noHp,r.tahunLulus,r.pilihan,r.jurusan,r.universitas,r.namaPerusahaan]
+        .join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    tbody.innerHTML = '';
+    if(filtered.length === 0){
+      empty.classList.remove('hidden');
+      empty.textContent = alumniRows.length === 0 ? 'Belum ada data alumni.' : 'Tidak ada data yang cocok dengan pencarian.';
+      return;
+    }
+    empty.classList.add('hidden');
+    filtered.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + escHtml(r.waktu) + '</td>' +
+        '<td><b>' + escHtml(r.namaLengkap) + '</b></td>' +
+        '<td>' + escHtml(r.noHp) + '</td>' +
+        '<td>' + escHtml(r.tahunLulus) + '</td>' +
+        '<td><span class="badge ' + badgeClass(r.pilihan) + '">' + escHtml(r.pilihan) + '</span></td>' +
+        '<td>' + escHtml(r.jurusan) + '</td>' +
+        '<td>' + escHtml(r.universitas) + '</td>' +
+        '<td>' + escHtml(r.namaPerusahaan) + '</td>' +
+        '<td>' + escHtml(r.keteranganInstansi) + '</td>' +
+        '<td>' + escHtml(r.keteranganLainnya) + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('searchAlumni').addEventListener('input', renderAlumniTable);
+
+  function loadJurusanData(){
+    apiCall('adminGetJurusan', { token: getAdminToken() }).then(function(res){
+      jurusanRows = (res && res.rows) || [];
+      renderJurusanTable();
+    }).catch(function(err){
+      console.error(err);
+      jurusanRows = [];
+      renderJurusanTable();
+    });
+  }
+
+  function renderJurusanTable(){
+    var tbody = document.querySelector('#tableJurusan tbody');
+    var empty = document.getElementById('emptyJurusan');
+    var q = (document.getElementById('searchJurusan').value || '').toLowerCase().trim();
+    var filtered = jurusanRows.filter(function(r){
+      if(!q) return true;
+      return [r.namaLengkap,r.kelas,r.ranking,r.ekspektasi,r.jurusan1,r.universitas1,r.instansiKedinasan]
+        .join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    tbody.innerHTML = '';
+    if(filtered.length === 0){
+      empty.classList.remove('hidden');
+      empty.textContent = jurusanRows.length === 0 ? 'Belum ada data pendataan kelas 12.' : 'Tidak ada data yang cocok dengan pencarian.';
+      return;
+    }
+    empty.classList.add('hidden');
+    filtered.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + escHtml(r.waktu) + '</td>' +
+        '<td><b>' + escHtml(r.namaLengkap) + '</b></td>' +
+        '<td>' + escHtml(r.kelas) + '</td>' +
+        '<td>' + escHtml(r.ranking) + '</td>' +
+        '<td><span class="badge ' + badgeClass(r.ekspektasi) + '">' + escHtml(r.ekspektasi) + '</span></td>' +
+        '<td>' + escHtml(r.keteranganPekerjaan) + '</td>' +
+        '<td>' + escHtml(r.jurusan1) + '</td>' +
+        '<td>' + escHtml(r.universitas1) + '</td>' +
+        '<td>' + escHtml(r.jurusan2) + '</td>' +
+        '<td>' + escHtml(r.universitas2) + '</td>' +
+        '<td>' + escHtml(r.instansiKedinasan) + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('searchJurusan').addEventListener('input', renderJurusanTable);
+
+  function doExport(type, format, btn){
+    btn.disabled = true;
+    var originalText = btn.textContent;
+    btn.textContent = 'Menyiapkan...';
+    var action = format === 'excel' ? 'adminExportExcel' : (format === 'pdf' ? 'adminExportPdf' : 'adminExportWord');
+    apiCall(action, { token: getAdminToken(), type: type }).then(function(res){
+      btn.disabled = false;
+      btn.textContent = originalText;
+      if(res && res.success){
+        downloadBase64(res.filename, res.mimeType, res.base64);
+      } else {
+        alert('Gagal export: ' + ((res && res.message) || 'unknown'));
+      }
+    }).catch(function(err){
+      btn.disabled = false;
+      btn.textContent = originalText;
+      alert('Gagal export: ' + (err && err.message ? err.message : err));
+    });
+  }
+
+  document.getElementById('btnExportAlumniExcel').addEventListener('click', function(){ doExport('alumni','excel',this); });
+  document.getElementById('btnExportAlumniWord').addEventListener('click', function(){ doExport('alumni','word',this); });
+  document.getElementById('btnExportAlumniPdf').addEventListener('click', function(){ doExport('alumni','pdf',this); });
+  document.getElementById('btnExportJurusanExcel').addEventListener('click', function(){ doExport('jurusan','excel',this); });
+  document.getElementById('btnExportJurusanWord').addEventListener('click', function(){ doExport('jurusan','word',this); });
+  document.getElementById('btnExportJurusanPdf').addEventListener('click', function(){ doExport('jurusan','pdf',this); });
+})();
+</script>
+</body>
+</html>
