@@ -296,7 +296,7 @@
   }
 
   function loadStats(){
-    apiCall('adminGetStats', { token: getAdminToken() }).then(renderStats).catch(function(err){
+    apiCall('adminGetStats',).then(renderStats).catch(function(err){
       console.error(err);
     });
   }
@@ -394,7 +394,7 @@
   }
 
   function loadAlumniData(){
-    apiCall('adminGetAlumni', { token: getAdminToken() }).then(function(res){
+    apiCall('adminGetAlumni').then(function(res){
       alumniRows = (res && res.rows) || [];
       renderAlumniTable();
     }).catch(function(err){
@@ -448,7 +448,7 @@
   document.getElementById('searchAlumni').addEventListener('input', renderAlumniTable);
 
   function loadJurusanData(){
-    apiCall('adminGetJurusan', { token: getAdminToken() }).then(function(res){
+    apiCall('adminGetJurusan').then(function(res){
       jurusanRows = (res && res.rows) || [];
       renderJurusanTable();
     }).catch(function(err){
@@ -499,7 +499,7 @@
     var originalText = btn.textContent;
     btn.textContent = 'Menyiapkan...';
     var action = format === 'excel' ? 'adminExportExcel' : (format === 'pdf' ? 'adminExportPdf' : 'adminExportWord');
-    apiCall(action, { token: getAdminToken(), type: type }).then(function(res){
+    apiCall(action).then(function(res){
       btn.disabled = false;
       btn.textContent = originalText;
       if(res && res.success){
