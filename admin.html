@@ -7,6 +7,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* Filter bar tambahan untuk admin */
+  .filter-bar{ display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; margin-bottom:14px; }
+  .filter-bar .filter-field{ display:flex; flex-direction:column; gap:4px; }
+  .filter-bar label{ font-size:11px; font-weight:700; color:var(--ink-500); letter-spacing:0.3px; text-transform:uppercase; }
+  .filter-bar input[type=text], .filter-bar select{
+    font-family:'Plus Jakarta Sans', sans-serif; font-size:12.5px; padding:8px 10px; border-radius:8px;
+    border:1.5px solid var(--line); background:var(--paper-50); color:var(--ink-900); outline:none;
+  }
+  .filter-bar input[type=text]:focus, .filter-bar select:focus{ border-color:var(--navy-700); background:#fff; }
+  .filter-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center; }
+  .filter-actions .btn{ font-size:12px; padding:7px 14px; }
+  .filter-actions .filter-count{ font-size:12px; color:var(--ink-500); margin-left:auto; }
+  .smart-panel{ background:var(--paper-50); border:1px dashed var(--gold-500); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  .smart-panel h4{ font-family:'Fraunces', serif; font-size:14px; margin:0 0 6px; color:var(--navy-900); }
+  .smart-panel p{ font-size:12px; color:var(--ink-500); margin:0 0 10px; }
+  .smart-panel .variant-group{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; padding:8px 10px; background:#fff; border-radius:8px; border:1px solid var(--line); }
+  .smart-panel .variant-group .vg-label{ font-size:11px; font-weight:700; color:var(--maroon-600); font-family:'IBM Plex Mono', monospace; }
+  .smart-panel .variant-group .vg-item{ font-size:11.5px; background:var(--paper-100); padding:3px 9px; border-radius:999px; color:var(--navy-900); }
+  .smart-panel .variant-group .vg-count{ font-size:11px; color:var(--ink-300); margin-left:auto; }
+  .smart-panel .no-variants{ font-size:12px; color:var(--success-600); }
+  .smart-toggle{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-500); }
+  .smart-toggle input{ margin:0; }
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -148,9 +172,46 @@
           <button class="btn btn-gold btn-sm" id="btnExportAlumniWord">📄 Export Word</button>
           <button class="btn btn-gold btn-sm" id="btnExportAlumniPdf">📕 Export PDF</button>
         </div>
-        <div class="admin-search">
-          <input type="text" id="searchAlumni" placeholder="Cari nama, HP, tahun, pilihan...">
+
+        <div class="filter-bar" id="filterAlumni">
+          <div class="filter-field">
+            <label>Nama</label>
+            <input type="text" data-col="namaLengkap" data-kind="text" placeholder="Cari nama...">
+          </div>
+          <div class="filter-field">
+            <label>No HP</label>
+            <input type="text" data-col="noHp" data-kind="text" placeholder="Cari No HP...">
+          </div>
+          <div class="filter-field">
+            <label>Tahun Lulus</label>
+            <select data-col="tahunLulus" data-kind="select"><option value="">Semua</option></select>
+          </div>
+          <div class="filter-field">
+            <label>Pilihan</label>
+            <select data-col="pilihan" data-kind="select"><option value="">Semua</option></select>
+          </div>
+          <div class="filter-field">
+            <label>Jurusan</label>
+            <input type="text" data-col="jurusan" data-kind="text" placeholder="Cari jurusan...">
+          </div>
+          <div class="filter-field">
+            <label>Universitas</label>
+            <input type="text" data-col="universitas" data-kind="university" placeholder="Cari universitas...">
+          </div>
+          <div class="filter-field">
+            <label>Perusahaan</label>
+            <input type="text" data-col="namaPerusahaan" data-kind="company" placeholder="Cari perusahaan...">
+          </div>
         </div>
+
+        <div class="filter-actions">
+          <label class="smart-toggle"><input type="checkbox" id="smartAlumni" checked> Filter pintar (gabung nomenklatur mirip)</label>
+          <button class="btn btn-secondary btn-sm" id="btnResetAlumni">Reset Filter</button>
+          <span class="filter-count" id="countAlumni"></span>
+        </div>
+
+        <div class="smart-panel hidden" id="smartPanelAlumni"></div>
+
         <div class="admin-table-wrap">
           <table class="admin-table" id="tableAlumni">
             <thead><tr>
@@ -174,9 +235,54 @@
           <button class="btn btn-gold btn-sm" id="btnExportJurusanWord">📄 Export Word</button>
           <button class="btn btn-gold btn-sm" id="btnExportJurusanPdf">📕 Export PDF</button>
         </div>
-        <div class="admin-search">
-          <input type="text" id="searchJurusan" placeholder="Cari nama, kelas, ekspektasi...">
+
+        <div class="filter-bar" id="filterJurusan">
+          <div class="filter-field">
+            <label>Nama</label>
+            <input type="text" data-col="namaLengkap" data-kind="text" placeholder="Cari nama...">
+          </div>
+          <div class="filter-field">
+            <label>Kelas</label>
+            <select data-col="kelas" data-kind="select"><option value="">Semua</option></select>
+          </div>
+          <div class="filter-field">
+            <label>Ranking</label>
+            <input type="text" data-col="ranking" data-kind="text" placeholder="Cari ranking...">
+          </div>
+          <div class="filter-field">
+            <label>Ekspektasi</label>
+            <select data-col="ekspektasi" data-kind="select"><option value="">Semua</option></select>
+          </div>
+          <div class="filter-field">
+            <label>Jurusan 1</label>
+            <input type="text" data-col="jurusan1" data-kind="text" placeholder="Cari jurusan 1...">
+          </div>
+          <div class="filter-field">
+            <label>Univ 1</label>
+            <input type="text" data-col="universitas1" data-kind="university" placeholder="Cari univ 1...">
+          </div>
+          <div class="filter-field">
+            <label>Jurusan 2</label>
+            <input type="text" data-col="jurusan2" data-kind="text" placeholder="Cari jurusan 2...">
+          </div>
+          <div class="filter-field">
+            <label>Univ 2</label>
+            <input type="text" data-col="universitas2" data-kind="university" placeholder="Cari univ 2...">
+          </div>
+          <div class="filter-field">
+            <label>Instansi Kedinasan</label>
+            <input type="text" data-col="instansiKedinasan" data-kind="company" placeholder="Cari instansi...">
+          </div>
         </div>
+
+        <div class="filter-actions">
+          <label class="smart-toggle"><input type="checkbox" id="smartJurusan" checked> Filter pintar (gabung nomenklatur mirip)</label>
+          <button class="btn btn-secondary btn-sm" id="btnResetJurusan">Reset Filter</button>
+          <span class="filter-count" id="countJurusan"></span>
+        </div>
+
+        <div class="smart-panel hidden" id="smartPanelJurusan"></div>
+
         <div class="admin-table-wrap">
           <table class="admin-table" id="tableJurusan">
             <thead><tr>
@@ -295,8 +401,9 @@
     loadJurusanData();
   }
 
+  /* ============ STATS & CHARTS ============ */
   function loadStats(){
-    apiCall('adminGetStats',).then(renderStats).catch(function(err){
+    apiCall('adminGetStats').then(renderStats).catch(function(err){
       console.error(err);
     });
   }
@@ -393,9 +500,102 @@
     });
   }
 
+  /* ============ FILTER HELPERS ============ */
+  function buildSelectOptions(selectEl, rows, field){
+    var seen = {};
+    rows.forEach(function(r){
+      var v = r[field];
+      if (v === undefined || v === null || String(v).trim() === '') return;
+      seen[String(v).trim()] = true;
+    });
+    var current = selectEl.value;
+    // reset kecuali "Semua"
+    selectEl.innerHTML = '<option value="">Semua</option>';
+    Object.keys(seen).sort().forEach(function(v){
+      var opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selectEl.appendChild(opt);
+    });
+    if (current && seen[current]) selectEl.value = current;
+  }
+
+  function readFilters(containerId){
+    var container = document.getElementById(containerId);
+    var filters = [];
+    container.querySelectorAll('[data-col]').forEach(function(el){
+      var val = el.value;
+      if (val && String(val).trim() !== '') {
+        filters.push({
+          col: el.getAttribute('data-col'),
+          kind: el.getAttribute('data-kind') || 'text',
+          value: String(val).trim()
+        });
+      }
+    });
+    return filters;
+  }
+
+  function applyFilters(rows, filters, smart){
+    if (!filters.length) return rows;
+    return rows.filter(function(r){
+      return filters.every(function(f){
+        var raw = r[f.col];
+        if (f.kind === 'select') {
+          return String(raw || '').trim().toLowerCase() === f.value.toLowerCase();
+        }
+        if (smart) {
+          return smartMatch(raw, f.value, f.kind);
+        }
+        // tanpa smart: cek contains biasa
+        return String(raw || '').toLowerCase().indexOf(f.value.toLowerCase()) !== -1;
+      });
+    });
+  }
+
+  /* ============ SMART PANEL ============ */
+  function renderSmartPanel(panelId, rows, fieldsToCheck, smartEnabled){
+    var panel = document.getElementById(panelId);
+    if (!smartEnabled) { panel.classList.add('hidden'); return; }
+
+    var allVariants = [];
+    fieldsToCheck.forEach(function(f){
+      var variants = detectVariants(rows, f.col, f.kind);
+      variants.forEach(function(v){
+        allVariants.push({ col: f.col, colLabel: f.label, normalized: v.normalized, variants: v.variants, count: v.count });
+      });
+    });
+
+    if (allVariants.length === 0) {
+      panel.classList.remove('hidden');
+      panel.innerHTML = '<h4>🔍 Filter Pintar</h4><p>Deteksi nomenklatur berbeda tapi maksud sama.</p><div class="no-variants">✅ Tidak ada nomenklatur yang berbeda. Semua data konsisten.</div>';
+      return;
+    }
+
+    var html = '<h4>🔍 Filter Pintar — Nomenklatur Berbeda tapi Maksud Sama</h4>' +
+      '<p>Ditemukan beberapa kelompok penulisan yang berbeda. Filter pintar akan menganggapnya sebagai satu kelompok saat pencarian.</p>';
+    allVariants.slice(0, 20).forEach(function(g){
+      html += '<div class="variant-group">' +
+        '<span class="vg-label">' + escHtml(g.colLabel) + ':</span>' +
+        g.variants.map(function(v){
+          return '<span class="vg-item">' + escHtml(v) + '</span>';
+        }).join('') +
+        '<span class="vg-count">' + g.count + ' data</span>' +
+        '</div>';
+    });
+    if (allVariants.length > 20) {
+      html += '<div style="font-size:11px;color:var(--ink-300);margin-top:6px;">...dan ' + (allVariants.length - 20) + ' kelompok lainnya.</div>';
+    }
+    panel.classList.remove('hidden');
+    panel.innerHTML = html;
+  }
+
+  /* ============ DATA ALUMNI ============ */
   function loadAlumniData(){
     apiCall('adminGetAlumni').then(function(res){
       alumniRows = (res && res.rows) || [];
+      buildSelectOptions(document.querySelector('#filterAlumni [data-col="tahunLulus"]'), alumniRows, 'tahunLulus');
+      buildSelectOptions(document.querySelector('#filterAlumni [data-col="pilihan"]'), alumniRows, 'pilihan');
       renderAlumniTable();
     }).catch(function(err){
       console.error(err);
@@ -415,16 +615,24 @@
   function renderAlumniTable(){
     var tbody = document.querySelector('#tableAlumni tbody');
     var empty = document.getElementById('emptyAlumni');
-    var q = (document.getElementById('searchAlumni').value || '').toLowerCase().trim();
-    var filtered = alumniRows.filter(function(r){
-      if(!q) return true;
-      return [r.namaLengkap,r.noHp,r.tahunLulus,r.pilihan,r.jurusan,r.universitas,r.namaPerusahaan]
-        .join(' ').toLowerCase().indexOf(q) !== -1;
-    });
+    var countEl = document.getElementById('countAlumni');
+    var smart = document.getElementById('smartAlumni').checked;
+
+    var filters = readFilters('filterAlumni');
+    var filtered = applyFilters(alumniRows, filters, smart);
+
+    countEl.textContent = filtered.length + ' dari ' + alumniRows.length + ' data';
+
+    renderSmartPanel('smartPanelAlumni', alumniRows, [
+      { col: 'pilihan', kind: 'category', label: 'Pilihan' },
+      { col: 'universitas', kind: 'university', label: 'Universitas' },
+      { col: 'namaPerusahaan', kind: 'company', label: 'Perusahaan' }
+    ], smart);
+
     tbody.innerHTML = '';
     if(filtered.length === 0){
       empty.classList.remove('hidden');
-      empty.textContent = alumniRows.length === 0 ? 'Belum ada data alumni.' : 'Tidak ada data yang cocok dengan pencarian.';
+      empty.textContent = alumniRows.length === 0 ? 'Belum ada data alumni.' : 'Tidak ada data yang cocok dengan filter.';
       return;
     }
     empty.classList.add('hidden');
@@ -445,11 +653,22 @@
     });
   }
 
-  document.getElementById('searchAlumni').addEventListener('input', renderAlumniTable);
+  document.querySelectorAll('#filterAlumni [data-col]').forEach(function(el){
+    el.addEventListener('input', renderAlumniTable);
+    el.addEventListener('change', renderAlumniTable);
+  });
+  document.getElementById('smartAlumni').addEventListener('change', renderAlumniTable);
+  document.getElementById('btnResetAlumni').addEventListener('click', function(){
+    document.querySelectorAll('#filterAlumni [data-col]').forEach(function(el){ el.value = ''; });
+    renderAlumniTable();
+  });
 
+  /* ============ DATA JURUSAN ============ */
   function loadJurusanData(){
     apiCall('adminGetJurusan').then(function(res){
       jurusanRows = (res && res.rows) || [];
+      buildSelectOptions(document.querySelector('#filterJurusan [data-col="kelas"]'), jurusanRows, 'kelas');
+      buildSelectOptions(document.querySelector('#filterJurusan [data-col="ekspektasi"]'), jurusanRows, 'ekspektasi');
       renderJurusanTable();
     }).catch(function(err){
       console.error(err);
@@ -461,16 +680,25 @@
   function renderJurusanTable(){
     var tbody = document.querySelector('#tableJurusan tbody');
     var empty = document.getElementById('emptyJurusan');
-    var q = (document.getElementById('searchJurusan').value || '').toLowerCase().trim();
-    var filtered = jurusanRows.filter(function(r){
-      if(!q) return true;
-      return [r.namaLengkap,r.kelas,r.ranking,r.ekspektasi,r.jurusan1,r.universitas1,r.instansiKedinasan]
-        .join(' ').toLowerCase().indexOf(q) !== -1;
-    });
+    var countEl = document.getElementById('countJurusan');
+    var smart = document.getElementById('smartJurusan').checked;
+
+    var filters = readFilters('filterJurusan');
+    var filtered = applyFilters(jurusanRows, filters, smart);
+
+    countEl.textContent = filtered.length + ' dari ' + jurusanRows.length + ' data';
+
+    renderSmartPanel('smartPanelJurusan', jurusanRows, [
+      { col: 'ekspektasi', kind: 'category', label: 'Ekspektasi' },
+      { col: 'universitas1', kind: 'university', label: 'Univ 1' },
+      { col: 'universitas2', kind: 'university', label: 'Univ 2' },
+      { col: 'instansiKedinasan', kind: 'company', label: 'Instansi Kedinasan' }
+    ], smart);
+
     tbody.innerHTML = '';
     if(filtered.length === 0){
       empty.classList.remove('hidden');
-      empty.textContent = jurusanRows.length === 0 ? 'Belum ada data pendataan kelas 12.' : 'Tidak ada data yang cocok dengan pencarian.';
+      empty.textContent = jurusanRows.length === 0 ? 'Belum ada data pendataan kelas 12.' : 'Tidak ada data yang cocok dengan filter.';
       return;
     }
     empty.classList.add('hidden');
@@ -492,14 +720,23 @@
     });
   }
 
-  document.getElementById('searchJurusan').addEventListener('input', renderJurusanTable);
+  document.querySelectorAll('#filterJurusan [data-col]').forEach(function(el){
+    el.addEventListener('input', renderJurusanTable);
+    el.addEventListener('change', renderJurusanTable);
+  });
+  document.getElementById('smartJurusan').addEventListener('change', renderJurusanTable);
+  document.getElementById('btnResetJurusan').addEventListener('click', function(){
+    document.querySelectorAll('#filterJurusan [data-col]').forEach(function(el){ el.value = ''; });
+    renderJurusanTable();
+  });
 
+  /* ============ EXPORT ============ */
   function doExport(type, format, btn){
     btn.disabled = true;
     var originalText = btn.textContent;
     btn.textContent = 'Menyiapkan...';
     var action = format === 'excel' ? 'adminExportExcel' : (format === 'pdf' ? 'adminExportPdf' : 'adminExportWord');
-    apiCall(action).then(function(res){
+    apiCall(action, { type: type }).then(function(res){
       btn.disabled = false;
       btn.textContent = originalText;
       if(res && res.success){
